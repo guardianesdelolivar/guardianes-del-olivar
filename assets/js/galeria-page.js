@@ -17,7 +17,7 @@
   function tileHTML(foto, indiceGlobal, anio, operacion) {
     return `
       <button type="button" class="gallery-item reveal" data-gallery-tile="${indiceGlobal}" aria-label="Ampliar foto: ${foto.alt}">
-        <img class="gallery-item__img" src="${foto.src}" alt="${foto.alt}" loading="lazy" decoding="async" />
+        <img class="gallery-item__img" src="${foto.thumb || foto.src}" alt="${foto.alt}" loading="lazy" decoding="async" />
         <div class="gallery-item__overlay">
           <span class="gallery-item__tag">${anio}</span>
           <span class="gallery-item__title">${operacion}</span>
@@ -28,13 +28,22 @@
   function albumHTML(anio, album) {
     const fotos = Array.isArray(album.fotos) ? album.fotos : [];
     if (!fotos.length) return "";
-    return fotos
+    const cabecera = `
+      <div class="gallery-album">
+        <div>
+          <h3 class="gallery-album__titulo">${album.operacion}</h3>
+          <p class="gallery-album__meta">${album.fecha ? `${album.fecha} · ` : ""}${fotos.length} fotos · Pulsa una foto para verla en grande y descargarla</p>
+        </div>
+        ${album.zip ? `<a class="btn btn-primary gallery-album__zip" href="${album.zip}" download>DESCARGAR TODAS (ZIP${album.zipTamano ? `, ${album.zipTamano}` : ""})</a>` : ""}
+      </div>`;
+    const tiles = fotos
       .map((foto) => {
         const indiceGlobal = todasLasFotos.length;
-        todasLasFotos.push({ src: foto.src, alt: foto.alt, anio, operacion: album.operacion });
+        todasLasFotos.push({ src: foto.src, alt: foto.alt, anio, operacion: album.operacion, numero: todasLasFotos.length + 1 });
         return tileHTML(foto, indiceGlobal, anio, album.operacion);
       })
       .join("");
+    return `${cabecera}<div class="gallery-grid">${tiles}</div>`;
   }
 
   function abrirLightbox(indice) {
@@ -45,7 +54,12 @@
     const img = lightbox.querySelector("[data-lightbox-img]");
     const caption = lightbox.querySelector("[data-lightbox-caption]");
     if (img) { img.src = foto.src; img.alt = foto.alt; }
-    if (caption) caption.textContent = `${foto.anio} · ${foto.operacion}`;
+    if (caption) caption.textContent = `${foto.operacion} · ${indiceActual + 1} / ${todasLasFotos.length}`;
+    const descargar = lightbox.querySelector("[data-lightbox-descargar]");
+    if (descargar) {
+      descargar.href = foto.src;
+      descargar.setAttribute("download", foto.src.split("/").pop());
+    }
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     const closeBtn = lightbox.querySelector("[data-lightbox-close]");
@@ -72,6 +86,14 @@
     lightbox.querySelector("[data-lightbox-next]").addEventListener("click", () => abrirLightbox(indiceActual + 1));
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) cerrarLightbox();
+    });
+    let toqueX = null;
+    lightbox.addEventListener("touchstart", (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener("touchend", (e) => {
+      if (toqueX === null) return;
+      const dx = e.changedTouches[0].clientX - toqueX;
+      toqueX = null;
+      if (Math.abs(dx) > 50) abrirLightbox(indiceActual + (dx < 0 ? 1 : -1));
     });
     document.addEventListener("keydown", (e) => {
       if (lightbox.hidden) return;
@@ -102,7 +124,7 @@
         return `
           <div class="gallery-year">
             <div class="gallery-year__label"><h2>${bloque.anio}</h2></div>
-            <div class="gallery-grid">${contenidoAlbumes}</div>
+            ${contenidoAlbumes}
           </div>`;
       })
       .filter(Boolean);
