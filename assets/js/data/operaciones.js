@@ -21,6 +21,53 @@
 
 const OPERACIONES = [
   {
+    id: "operacion-navidad",
+    codigo: "OP-2612-NAV",
+    nombre: "OPERACIÓN NAVIDAD",
+    tipo: "Partida de una jornada · Especial Navidad",
+    clasificacion: "PUBLIC",
+    fecha: "2026-12-12",
+    fechaDisplay: "12 DICIEMBRE 2026",
+    horaInicio: "08:00",
+    horaFin: null,
+    duracionHoras: 8,
+    horario: "Sábado 12 de diciembre · 08:00 h en el campo · Partida de una jornada",
+    ubicacion: "Campo de Airsoft de Estercuel",
+    localidad: "Estercuel (Teruel)",
+    mapaUbicacion: "https://maps.app.goo.gl/tWSZByowQHgVgcqg8",
+    puntoEncuentro: "En el propio campo de Guardianes del Olivar, a las 08:00 h",
+    mapaPuntoEncuentro: "https://maps.app.goo.gl/tWSZByowQHgVgcqg8",
+    pago: "El pago (15 €) se hace en efectivo, en el campo, una vez rellenes la documentación el mismo día.",
+    precio: 15,
+    plazasTotal: 30,
+    plazasOcupadas: 0,
+    maxParticipantes: 30,
+    almuerzo: false,
+    status: "abiertas",
+    dificultad: "Todos los niveles",
+    facciones: [],
+    objetivos: [
+      { icono: "diana", texto: "Mata-mata: todos contra todos" },
+      { icono: "bomba", texto: "La Bomba" },
+      { icono: "mapa", texto: "Transporte de Misil" },
+      { icono: "bandera", texto: "Captura de Bandera" }
+    ],
+    resumen: "Partida especial de Navidad: arrancamos con un mata-mata todos contra todos y seguimos con La Bomba, Transporte de Misil y Captura de Bandera. ¡Trae tu gorro de Papá Noel!",
+    historia: "Esta vez nos espera una jornada de airsoft un poco diferente. Se acercan las Navidades y queremos aprovechar la ocasión para organizar una partida especial, combinando la acción, la diversión y el buen ambiente que siempre nos acompaña. La idea es salir un poco de las partidas habituales, echarnos unas risas, compartir nuestra afición y disfrutar de un buen día entre compañeros. Porque no todo va a ser camuflaje, estrategia y tensión en el campo… ¡también hay sitio para la Navidad!",
+    briefing: "Para comenzar la jornada arrancaremos con un MATA-MATA entre todos, sin complicaciones: todos contra todos, donde cada jugador tendrá que demostrar sus habilidades y, sobre todo, venir con ganas de pasarlo bien. Una vez terminado el mata-mata, continuaremos con las partidas y modalidades que venimos realizando habitualmente: volveremos a poner a prueba el trabajo en equipo con diferentes misiones y objetivos, como La Bomba, Transporte de Misil o Captura de Bandera, entre otros modos de juego. Y como estamos en vísperas de Navidad, os animamos a traer vuestros gorros de Papá Noel y cualquier complemento navideño que os apetezca llevar: cuantos más seamos, más divertida será la estampa de ver a nuestros jugadores recorriendo el campo vestidos de militares, pero con espíritu navideño. Prepara tu equipación, no te olvides del gorro y ven dispuesto a disfrutar de la Operación Navidad. Nos vemos en Guardianes del Olivar.",
+    misiones: [
+      { numero: "01", titulo: "Mata-mata", detalle: "Todos contra todos, sin complicaciones. Demuestra tus habilidades y, sobre todo, ven con ganas de pasarlo bien." },
+      { numero: "02", titulo: "La Bomba", detalle: "Trabajo en equipo para colocar o desactivar la bomba antes de que se acabe el tiempo." },
+      { numero: "03", titulo: "Transporte de Misil", detalle: "Escolta el misil hasta su destino… o impide que llegue." },
+      { numero: "04", titulo: "Captura de Bandera", detalle: "Llega hasta la bandera y consigue mantenerla para tu equipo. Habrá más modos de juego durante la jornada." }
+    ],
+    queLlevar: ["Gorro de Papá Noel y cualquier complemento navideño", "Réplica revisada", "Protección ocular homologada (obligatoria)", "Comida y agua para toda la jornada", "Ropa de abrigo: es diciembre en Teruel", "Calzado adecuado para terreno natural"],
+    reglasEspeciales: ["Plazas limitadas a 30 jugadores: confirma cuanto antes", "Se recomienda venir con gorro de Papá Noel o algún complemento navideño", "El pago (15 €) se hace en efectivo, en el campo, al rellenar la documentación", "Inscripción también disponible por WhatsApp: 642 06 42 32 (Javi Cantos)"],
+    imagenTema: "urbano",
+    imagenCartel: "assets/cartel-operacion-navidad.webp",
+    imagenCartelCompartir: "assets/cartel-operacion-navidad.jpg"
+  },
+  {
     id: "partida-24h-noviembre",
     codigo: "OP-2611-24H-II",
     nombre: "PARTIDA 24 HORAS · 2ª EDICIÓN",
