@@ -37,6 +37,7 @@ const ESTADO_TEXTO = {
   ultimas: "ÚLTIMAS PLAZAS",
   completo: "COMPLETO",
   finalizado: "FINALIZADO",
+  cancelada: "CANCELADA",
 };
 
 const ESTADO_BADGE_CLASS = {
@@ -44,6 +45,7 @@ const ESTADO_BADGE_CLASS = {
   ultimas: "badge--ultimas",
   completo: "badge--completo",
   finalizado: "badge--finalizado",
+  cancelada: "badge--cancelada",
 };
 
 function tieneLimitePlazas(op) {
@@ -57,7 +59,7 @@ function porcentajeOcupacion(op) {
 
 function claseDisponibilidad(op) {
   const pct = porcentajeOcupacion(op);
-  if (op.status === "completo" || op.status === "finalizado" || pct >= 100) return "is-full";
+  if (op.status === "completo" || operacionCerrada(op) || pct >= 100) return "is-full";
   if (pct >= 80) return "is-high";
   return "";
 }
@@ -120,7 +122,7 @@ function opCardHTML(op, opts) {
       ${op.imagenCartel ? `<img class="op-card__media-img" src="${op.imagenCartel}" alt="Cartel de ${op.nombre}" width="800" height="993" loading="lazy" decoding="async" />` : ""}
       <span class="badge ${ESTADO_BADGE_CLASS[op.status]}"><span class="dot"></span>${ESTADO_TEXTO[op.status]}</span>
       <span class="op-card__code">${op.codigo}</span>
-      ${op.status === "finalizado" ? `<span class="stamp">Misión cumplida</span>` : op.status === "completo" ? `<span class="stamp stamp--red">Completo</span>` : ""}
+      ${op.status === "cancelada" ? `<span class="stamp stamp--red">Cancelada</span>` : op.status === "finalizado" ? `<span class="stamp">Misión cumplida</span>` : op.status === "completo" ? `<span class="stamp stamp--red">Completo</span>` : ""}
     </div>
     <div class="op-card__body">
       <h3 class="op-card__title">${op.nombre}</h3>
@@ -146,7 +148,7 @@ function opCardHTML(op, opts) {
       <a class="btn btn-outline btn-outline--green" href="operacion.html?op=${op.id}">VER DOSSIER</a>
       ${inscribible
         ? `<a class="btn btn-primary" href="inscripcion.html?op=${op.id}">INSCRIBIRME</a>`
-        : `<button class="btn btn-primary" disabled>${op.status === "completo" ? "COMPLETO" : "FINALIZADO"}</button>`}
+        : `<button class="btn btn-primary" disabled>${op.status === "completo" ? "COMPLETO" : op.status === "cancelada" ? "CANCELADA" : "FINALIZADO"}</button>`}
     </div>
   </article>`;
 }

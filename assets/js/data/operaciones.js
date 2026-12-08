@@ -6,7 +6,8 @@
  * (inicio, listado, calendario, dossier, inscripción, email de
  * confirmación) leen de aquí.
  *
- * status: "abiertas" | "ultimas" | "completo" | "finalizado"
+ * status: "abiertas" | "ultimas" | "completo" | "finalizado" | "cancelada"
+ *   (cancelada: la partida no se celebra; se ve tachada y no admite inscripciones)
  *
  * Campos opcionales:
  *   plazasTotal / maxParticipantes: null  -> partida sin límite de plazas
@@ -43,7 +44,7 @@ const OPERACIONES = [
     plazasOcupadas: 0,
     maxParticipantes: 30,
     almuerzo: false,
-    status: "abiertas",
+    status: "cancelada",
     dificultad: "Todos los niveles",
     facciones: [],
     objetivos: [
@@ -52,7 +53,7 @@ const OPERACIONES = [
       { icono: "mapa", texto: "Transporte de Misil" },
       { icono: "bandera", texto: "Captura de Bandera" }
     ],
-    resumen: "Partida especial de Navidad: arrancamos con un mata-mata todos contra todos y seguimos con La Bomba, Transporte de Misil y Captura de Bandera. ¡Trae tu gorro de Papá Noel!",
+    resumen: "PARTIDA CANCELADA. La Operación Navidad del 12 de diciembre no se celebra. Partida especial de Navidad: arrancamos con un mata-mata todos contra todos y seguimos con La Bomba, Transporte de Misil y Captura de Bandera. ¡Trae tu gorro de Papá Noel!",
     historia: "Esta vez nos espera una jornada de airsoft un poco diferente. Se acercan las Navidades y queremos aprovechar la ocasión para organizar una partida especial, combinando la acción, la diversión y el buen ambiente que siempre nos acompaña. La idea es salir un poco de las partidas habituales, echarnos unas risas, compartir nuestra afición y disfrutar de un buen día entre compañeros. Porque no todo va a ser camuflaje, estrategia y tensión en el campo… ¡también hay sitio para la Navidad!",
     briefing: "Para comenzar la jornada arrancaremos con un MATA-MATA entre todos, sin complicaciones: todos contra todos, donde cada jugador tendrá que demostrar sus habilidades y, sobre todo, venir con ganas de pasarlo bien. Una vez terminado el mata-mata, continuaremos con las partidas y modalidades que venimos realizando habitualmente: volveremos a poner a prueba el trabajo en equipo con diferentes misiones y objetivos, como La Bomba, Transporte de Misil o Captura de Bandera, entre otros modos de juego. Y como estamos en vísperas de Navidad, os animamos a traer vuestros gorros de Papá Noel y cualquier complemento navideño que os apetezca llevar: cuantos más seamos, más divertida será la estampa de ver a nuestros jugadores recorriendo el campo vestidos de militares, pero con espíritu navideño. Prepara tu equipación, no te olvides del gorro y ven dispuesto a disfrutar de la Operación Navidad. Nos vemos en Guardianes del Olivar.",
     misiones: [
@@ -168,6 +169,11 @@ const OPERACIONES = [
  * horaria. Estas utilidades lo garantizan, con horario de verano
  * incluido.
  * --------------------------------------------------------------- */
+// Partida que ya no está en juego: terminada o cancelada.
+function operacionCerrada(op) {
+  return op.status === "finalizado" || op.status === "cancelada";
+}
+
 const ZONA_HORARIA_OPERACIONES = "Europe/Madrid";
 
 // Diferencia en minutos entre Madrid y UTC en un instante dado (+60 o +120).
@@ -213,7 +219,7 @@ function hoyEnMadrid() {
 (function cerrarOperacionesPasadas() {
   const hoy = hoyEnMadrid();
   OPERACIONES.forEach((op) => {
-    if (op.fecha < hoy && op.status !== "finalizado") op.status = "finalizado";
+    if (op.fecha < hoy && op.status !== "finalizado" && op.status !== "cancelada") op.status = "finalizado";
   });
 })();
 

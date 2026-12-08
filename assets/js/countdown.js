@@ -13,7 +13,7 @@
     if (!wrap || typeof OPERACIONES === "undefined") return;
 
     const proxima = ordenarOperacionesPorFecha(
-      OPERACIONES.filter((op) => op.status !== "finalizado")
+      OPERACIONES.filter((op) => !operacionCerrada(op))
     )[0];
 
     if (!proxima) {

@@ -175,7 +175,7 @@
     // número real del contador, sin bloquear el resto del dossier.
     function pintarDisponibilidad() {
       document.querySelector("[data-op-badge]").outerHTML = `<span class="badge ${ESTADO_BADGE_CLASS[op.status]}" style="position:static;display:inline-flex;" data-op-badge><span class="dot"></span>${ESTADO_TEXTO[op.status]}</span>`;
-      document.querySelector("[data-op-status]").textContent = `MISSION STATUS: ${op.status === "finalizado" ? "CLOSED" : "ACTIVE"}`;
+      document.querySelector("[data-op-status]").textContent = `MISSION STATUS: ${op.status === "cancelada" ? "CANCELLED" : op.status === "finalizado" ? "CLOSED" : "ACTIVE"}`;
       document.querySelector("[data-op-availability]").innerHTML = availabilityHTML(op);
 
       const ctaBtn = document.querySelector("[data-op-cta]");
@@ -190,7 +190,7 @@
         ctaBtn.style.opacity = "";
       } else {
         ctaBtn.removeAttribute("href");
-        ctaBtn.textContent = op.status === "completo" ? "OPERACIÓN COMPLETA" : "OPERACIÓN FINALIZADA";
+        ctaBtn.textContent = op.status === "completo" ? "OPERACIÓN COMPLETA" : op.status === "cancelada" ? "OPERACIÓN CANCELADA" : "OPERACIÓN FINALIZADA";
         ctaBtn.classList.add("btn-outline");
         ctaBtn.classList.remove("btn-primary");
         ctaBtn.setAttribute("aria-disabled", "true");

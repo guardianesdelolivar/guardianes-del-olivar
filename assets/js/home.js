@@ -14,7 +14,7 @@
     function pintar() {
       const grid = document.querySelector("[data-home-ops]");
       const futuras = ordenarOperacionesPorFecha(
-        OPERACIONES.filter((op) => op.status !== "finalizado")
+        OPERACIONES.filter((op) => !operacionCerrada(op))
       ).slice(0, 3);
       renderOpGrid(grid, futuras, { vacio: "AHORA MISMO NO HAY OPERACIONES PROGRAMADAS.<br />Anunciamos la próxima en el grupo de WhatsApp y en Instagram." });
 
@@ -53,7 +53,7 @@
 
       const activasEl = document.querySelector("[data-ops-activas]");
       if (activasEl) {
-        const activas = OPERACIONES.filter((op) => op.status !== "finalizado").length;
+        const activas = OPERACIONES.filter((op) => !operacionCerrada(op)).length;
         if (activasEl.dataset.animado !== String(activas) && window.animarNumero) {
           activasEl.dataset.animado = String(activas);
           window.animarNumero(activasEl, activas);
@@ -66,7 +66,7 @@
       const cinta = document.querySelector("[data-ticker]");
       const pista = document.querySelector("[data-ticker-track]");
       if (!cinta || !pista) return;
-      const op = ordenarOperacionesPorFecha(OPERACIONES.filter((o) => o.status !== "finalizado"))[0];
+      const op = ordenarOperacionesPorFecha(OPERACIONES.filter((o) => !operacionCerrada(o)))[0];
       if (!op) { cinta.hidden = true; return; }
       const piezas = [
         `PRÓXIMA OPERACIÓN: ${op.nombre}`,

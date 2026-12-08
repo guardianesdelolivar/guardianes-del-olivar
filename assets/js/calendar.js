@@ -106,7 +106,7 @@
         ${availabilityHTML(op)}
         <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
           <a class="btn btn-outline btn-outline--green" href="operacion.html?op=${op.id}">VER DOSSIER</a>
-          ${inscribible ? `<a class="btn btn-primary" href="inscripcion.html?op=${op.id}">INSCRIBIRME</a>` : `<button class="btn btn-primary" disabled>${op.status === "completo" ? "COMPLETO" : "FINALIZADO"}</button>`}
+          ${inscribible ? `<a class="btn btn-primary" href="inscripcion.html?op=${op.id}">INSCRIBIRME</a>` : `<button class="btn btn-primary" disabled>${op.status === "completo" ? "COMPLETO" : op.status === "cancelada" ? "CANCELADA" : "FINALIZADO"}</button>`}
         </div>`;
     }
 

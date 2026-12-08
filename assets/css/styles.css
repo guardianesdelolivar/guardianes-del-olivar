@@ -438,6 +438,8 @@ body { padding-top: var(--header-h); }
 .badge--ultimas .dot { background: var(--c-yellow); box-shadow: 0 0 6px var(--c-yellow); }
 .badge--completo .dot { background: var(--c-red-bright); box-shadow: 0 0 6px var(--c-red-bright); }
 .badge--finalizado .dot { background: var(--c-grey-dim); }
+.badge--cancelada { color: var(--c-red-bright); }
+.badge--cancelada .dot { background: var(--c-red-bright); }
 
 .op-card__body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .op-card__title { font-size: 22px; }
@@ -562,6 +564,7 @@ body { padding-top: var(--header-h); }
 .indicator--ultimas { background: var(--c-yellow); }
 .indicator--completo { background: var(--c-red-bright); }
 .indicator--finalizado { background: var(--c-grey-dim); }
+.indicator--cancelada { background: var(--c-red-bright); opacity: .5; }
 
 .calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; font-family: var(--ff-mono); font-size: 11px; color: var(--c-grey); }
 .calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }

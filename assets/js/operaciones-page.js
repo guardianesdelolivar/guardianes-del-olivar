@@ -18,8 +18,8 @@
       const pastBlock = document.querySelector("[data-ops-past-block]");
 
       const ordenadas = ordenarOperacionesPorFecha(OPERACIONES);
-      const proximas = ordenadas.filter((op) => op.status !== "finalizado");
-      const finalizadas = ordenadas.filter((op) => op.status === "finalizado").reverse();
+      const proximas = ordenadas.filter((op) => !operacionCerrada(op));
+      const finalizadas = ordenadas.filter((op) => operacionCerrada(op)).reverse();
 
       renderOpGrid(grid, proximas, { expanded: true, vacio: "AHORA MISMO NO HAY OPERACIONES PROGRAMADAS.<br />Anunciamos la próxima en el grupo de WhatsApp y en Instagram." });
 

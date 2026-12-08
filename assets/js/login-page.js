@@ -135,7 +135,7 @@
             const op = typeof obtenerOperacionPorId === "function" ? obtenerOperacionPorId(fila.operacion_id) : null;
             const nombre = op ? op.nombre : (fila.datos && fila.datos.operacion) || fila.operacion_id;
             const fecha = op ? op.fechaDisplay : (fila.datos && fila.datos.fechaDisplay) || "";
-            const pasada = op ? op.status === "finalizado" : false;
+            const pasada = op ? operacionCerrada(op) : false;
             return `
               <div class="mi-partida" data-fila="${fila.id}">
                 <div>

@@ -53,10 +53,10 @@
 
     function prepararSelector() {
       const ordenadas = ordenarOperacionesPorFecha(OPERACIONES);
-      const proximas = ordenadas.filter((o) => o.status !== "finalizado");
-      const pasadas = ordenadas.filter((o) => o.status === "finalizado").reverse();
+      const proximas = ordenadas.filter((o) => !operacionCerrada(o));
+      const pasadas = ordenadas.filter((o) => operacionCerrada(o)).reverse();
       selector.innerHTML = [...proximas, ...pasadas]
-        .map((o) => `<option value="${o.id}">${escapar(o.nombre)} — ${escapar(o.fechaDisplay)}${o.status === "finalizado" ? " (finalizada)" : ""}</option>`)
+        .map((o) => `<option value="${o.id}">${escapar(o.nombre)} — ${escapar(o.fechaDisplay)}${o.status === "cancelada" ? " (cancelada)" : operacionCerrada(o) ? " (finalizada)" : ""}</option>`)
         .join("");
       selector.addEventListener("change", cargar);
       cargar();

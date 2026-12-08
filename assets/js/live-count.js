@@ -47,7 +47,7 @@ window.actualizarRecuentoInscritos = contarInscritos;
 const RECUENTO_SUPABASE_LISTO = new Promise((resolve) => {
   document.addEventListener("DOMContentLoaded", () => {
     if (typeof OPERACIONES === "undefined") { resolve(); return; }
-    const pendientes = OPERACIONES.filter((op) => op.status !== "finalizado" && !op.contadorEnVivo);
+    const pendientes = OPERACIONES.filter((op) => !operacionCerrada(op) && !op.contadorEnVivo);
     Promise.all(pendientes.map(contarInscritos)).then(() => resolve());
   });
 });
@@ -66,7 +66,7 @@ const CONTADOR_HOJA_LISTO = contadorConfigurado()
           op.plazasOcupadas = data.count;
           // Si con el número real ya está completo, lo marcamos como tal
           // para que nadie pueda seguir inscribiéndose por encima del máximo.
-          if (op.plazasTotal && data.count >= op.plazasTotal && op.status !== "finalizado") {
+          if (op.plazasTotal && data.count >= op.plazasTotal && !operacionCerrada(op)) {
             op.status = "completo";
           }
         }
